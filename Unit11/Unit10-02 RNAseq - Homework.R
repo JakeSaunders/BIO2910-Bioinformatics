@@ -12,9 +12,9 @@ library(pheatmap)
 # vst: rows are genes (symbols), columns are samples, values are log-scale normalized expression
 # meta: one row per sample, with columns describing the experiment
 # de: one row per gene, log2FoldChange (treated vs untreated) and padj (FDR-adjusted p-value)
-vst  <- read_csv("data/pasilla_vst.csv")
-meta <- read_csv("data/pasilla_metadata.csv")
-de   <- read_csv("data/pasilla_DE_results.csv") %>% drop_na(padj)
+vst  <- read_csv("pasilla_vst.csv")
+meta <- read_csv("pasilla_metadata.csv")
+de   <- read_csv("pasilla_DE_results.csv") %>% drop_na(padj)
 
 meta
 dplyr::count(meta, condition, type)
