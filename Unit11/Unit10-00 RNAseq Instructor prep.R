@@ -20,12 +20,12 @@ dds <- DESeq(dds)
 sym <- function(ids) coalesce(unname(mapIds(org.Hs.eg.db, ids, "SYMBOL", "ENSEMBL")), ids)
 vst(dds, blind = TRUE) %>% assay() %>% as.data.frame() %>%
   mutate(gene_id = sym(rownames(.)), .before = 1) %>%
-  distinct(gene_id, .keep_all = TRUE) %>% write_csv("data/airway_vst.csv")
+  distinct(gene_id, .keep_all = TRUE) %>% write_csv("airway_vst.csv")
 colData(dds) %>% as.data.frame() %>% rownames_to_column("sample") %>%
-  dplyr::select(sample, cell, dex) %>% write_csv("data/airway_metadata.csv")
+  dplyr::select(sample, cell, dex) %>% write_csv("airway_metadata.csv")
 results(dds, contrast = c("dex", "trt", "untrt")) %>% as.data.frame() %>%
   rownames_to_column("ensembl") %>% mutate(gene_id = sym(ensembl)) %>%
-  distinct(gene_id, .keep_all = TRUE) %>% write_csv("data/airway_DE_results.csv")
+  distinct(gene_id, .keep_all = TRUE) %>% write_csv("airway_DE_results.csv")
 
 library(scRNAseq); library(scuttle); library(scran)
 set.seed(2910)
@@ -33,9 +33,9 @@ sce <- ZeiselBrainData() %>% logNormCounts()
 top <- getTopHVGs(modelGeneVar(sce), n = 1000)
 cells <- sample(ncol(sce), 1000)
 logcounts(sce)[top, cells] %>% as.matrix() %>% as.data.frame() %>%
-  rownames_to_column("gene") %>% write_csv("data/zeisel_logcounts.csv")
+  rownames_to_column("gene") %>% write_csv("zeisel_logcounts.csv")
 colData(sce)[cells, ] %>% as.data.frame() %>% rownames_to_column("cell") %>%
-  dplyr::select(cell, level1class) %>% write_csv("data/zeisel_metadata.csv")
+  dplyr::select(cell, level1class) %>% write_csv("zeisel_metadata.csv")
 
 
 # homework ----
@@ -63,12 +63,12 @@ sym <- function(ids) coalesce(unname(mapIds(org.Dm.eg.db, ids, "SYMBOL", "FLYBAS
 
 vst(dds, blind = TRUE) %>% assay() %>% as.data.frame() %>%
   mutate(gene_id = sym(rownames(.)), .before = 1) %>%
-  distinct(gene_id, .keep_all = TRUE) %>% write_csv("data/pasilla_vst.csv")
+  distinct(gene_id, .keep_all = TRUE) %>% write_csv("pasilla_vst.csv")
 
 colData(dds) %>% as.data.frame() %>% rownames_to_column("sample") %>%
-  dplyr::select(sample, condition, type) %>% write_csv("data/pasilla_metadata.csv")
+  dplyr::select(sample, condition, type) %>% write_csv("pasilla_metadata.csv")
 
 results(dds, contrast = c("condition", "treated", "untreated")) %>% as.data.frame() %>%
   rownames_to_column("flybase") %>% mutate(gene_id = sym(flybase)) %>%
-  distinct(gene_id, .keep_all = TRUE) %>% write_csv("data/pasilla_DE_results.csv")
+  distinct(gene_id, .keep_all = TRUE) %>% write_csv("pasilla_DE_results.csv")
 
