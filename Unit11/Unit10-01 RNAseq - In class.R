@@ -19,8 +19,8 @@ library(pheatmap)
 
 ## Part 1: PCA of bulk RNA-seq (airway smooth muscle cells) ----
 # Rows are genes, columns are samples. Values are log-scale normalized expression.
-vst  <- read_csv("data/airway_vst.csv")
-meta <- read_csv("data/airway_metadata.csv")
+vst  <- read_csv("airway_vst.csv")
+meta <- read_csv("airway_metadata.csv")
 
 meta
 dim(vst)
@@ -44,7 +44,7 @@ ggplot(pca_df, aes(PC1, PC2, color = dex)) +
 
 ## Part 2: Volcano plot ----
 # One row per gene: log2FoldChange (treated vs untreated), padj (FDR-adjusted p-value)
-de <- read_csv("data/airway_DE_results.csv") %>% drop_na(padj)
+de <- read_csv("airway_DE_results.csv") %>% drop_na(padj)
 
 de <- de %>% mutate(status = case_when(
   padj < 0.05 & log2FoldChange >  1 ~ "Up",
@@ -76,8 +76,8 @@ pheatmap(mat, scale = "row", annotation_col = annot)
 # QUESTION 8: change n = 30 to n = 100. What happens to the readability?
 
 ## Part 4: PCA of single-cell RNA-seq (mouse brain) ----
-sc  <- read_csv("data/zeisel_logcounts.csv")
-scm <- read_csv("data/zeisel_metadata.csv")
+sc  <- read_csv("zeisel_logcounts.csv")
+scm <- read_csv("zeisel_metadata.csv")
 
 dim(sc)   # 1,000 genes x 1,000 cells
 
