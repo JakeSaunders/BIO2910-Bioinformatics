@@ -55,6 +55,7 @@ This deletes your copy of that unit, so only run it if you mean it.
 | **[Unit05](Unit05)** | Non-metric multidimensional scaling (NMDS) | `getUnit("Unit05")` |
 | **[Unit07](Unit07)** | Multiple Sequence Alignment with Python |  |
 | **[Unit08](Unit08)** | Phylogenetic Trees | `getUnit("Unit08")` |
+| **[Unit11](Unit11)** | RNA Sequencing | `getUnit("Unit11")` |
 
 ---
 
